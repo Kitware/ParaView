@@ -3,7 +3,7 @@ from paraview.vtk.util.misc import vtkGetTempDir
 from os.path import join
 import shutil
 
-# Create MultiBlock Dataset
+# Create PartitionedDataSetCollection
 
 s1 = Sphere()
 UpdatePipeline()
@@ -17,7 +17,7 @@ UpdatePipeline()
 e2 = Elevation()
 UpdatePipeline()
 
-g = GroupDatasets(e1, e2)
+g = GroupDatasets(e1, e2, OutputType='vtkPartitionedDataSetCollection')
 UpdatePipeline()
 
 # Setup output destination
@@ -25,9 +25,9 @@ UpdatePipeline()
 dirname = join(vtkGetTempDir(), "savedatawitharrayselection")
 shutil.rmtree(dirname, ignore_errors=True)
 
-filename = join(dirname, "data.vtm")
+filename = join(dirname, "data.vtpc")
 
-# Test MultiBlock Dataset writer
+# Test PartitionedDataSetCollection writer
 
 SaveData(filename, ChooseArraysToWrite=1, PointDataArrays=["Normals"], ChooseBlocksToWrite=1, Selectors=['/Root/Elevation1'])
 
@@ -37,7 +37,8 @@ assert r.PointData.GetArray(0).GetName() == "Normals"
 
 dii = r.GetDataInformation().DataInformation
 assert dii.GetNumberOfDataSets() == 1
-assert dii.GetBlockName(1) == "Elevation1"
+names = list(dii.GetBlockNames(['/Root/*'], 'Hierarchy'))
+assert names == ['Elevation1'], names
 
 Delete(r)
 shutil.rmtree(dirname, ignore_errors=True)
@@ -52,8 +53,8 @@ assert r.PointData.GetArray(0).GetName() == "Normals"
 
 dii = r.GetDataInformation().DataInformation
 assert dii.GetNumberOfDataSets() == 2
-assert dii.GetBlockName(1) == "Elevation1"
-assert dii.GetBlockName(2) == "Elevation2"
+names = list(dii.GetBlockNames(['/Root/*'], 'Hierarchy'))
+assert names == ['Elevation1', 'Elevation2'], names
 
 Delete(r)
 shutil.rmtree(dirname, ignore_errors=True)
@@ -69,7 +70,8 @@ assert r.PointData.GetArray("Normals") is not None
 
 dii = r.GetDataInformation().DataInformation
 assert dii.GetNumberOfDataSets() == 1
-assert dii.GetBlockName(1) == "Elevation1"
+names = list(dii.GetBlockNames(['/Root/*'], 'Hierarchy'))
+assert names == ['Elevation1'], names
 
 Delete(r)
 shutil.rmtree(dirname, ignore_errors=True)
@@ -85,8 +87,8 @@ assert r.PointData.GetArray("Normals") is not None
 
 dii = r.GetDataInformation().DataInformation
 assert dii.GetNumberOfDataSets() == 2
-assert dii.GetBlockName(1) == "Elevation1"
-assert dii.GetBlockName(2) == "Elevation2"
+names = list(dii.GetBlockNames(['/Root/*'], 'Hierarchy'))
+assert names == ['Elevation1', 'Elevation2'], names
 
 Delete(r)
 shutil.rmtree(dirname, ignore_errors=True)
