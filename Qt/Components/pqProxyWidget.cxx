@@ -1239,6 +1239,12 @@ void pqProxyWidget::updatePanel()
 //-----------------------------------------------------------------------------
 bool pqProxyWidget::restoreDefaults()
 {
+  return this->restoreDefaults(vtkSMSettings::GetApplicationPriority());
+}
+
+//-----------------------------------------------------------------------------
+bool pqProxyWidget::restoreDefaults(double priorty)
+{
   bool anyReset = false;
   if (this->Internals->Proxy)
   {
@@ -1273,8 +1279,7 @@ bool pqProxyWidget::restoreDefaults()
         continue;
       }
 
-      anyReset =
-        this->resetProperty(smproperty, vtkSMSettings::GetApplicationPriority(), false) || anyReset;
+      anyReset = this->resetProperty(smproperty, priorty, false) || anyReset;
     }
   }
 

@@ -5,6 +5,7 @@
 #define pqProxyWidget_h
 
 #include "pqComponentsModule.h"
+#include "vtkSMSettings.h"
 #include <QSet>
 #include <QWidget>
 
@@ -193,11 +194,16 @@ public Q_SLOTS:
    */
   void updatePanel();
 
+  ///@{
   /**
    * Restores application default proxy settings.
    * Returns true if any properties were modified.
+   *
+   * Default priority value is Application priority.
    */
   virtual bool restoreDefaults();
+  virtual bool restoreDefaults(double priority);
+  ///@}
 
   /**
    * Saves settings as defaults for proxy
