@@ -4,6 +4,7 @@
 #include "ui_pqNewPresetDialog.h"
 
 #include "vtkSMSettings.h"
+#include <QPushButton>
 #include <algorithm>
 
 //-----------------------------------------------------------------------------
@@ -26,6 +27,37 @@ pqNewPresetDialog::pqNewPresetDialog(QWidget* parentObject, Qt::WindowFlags flag
     this->Internals->Ui.ButtonBox, &QDialogButtonBox::accepted, this, &QDialog::accept);
   QObject::connect(
     this->Internals->Ui.ButtonBox, &QDialogButtonBox::rejected, this, &QDialog::reject);
+
+  this->connect(this->Internals->Ui.PresetName, &QLineEdit::textChanged,
+    [this](const QString& text)
+    {
+      bool isValid = false;
+
+      // Errors
+      if (std::find(this->usedNames.begin(), this->usedNames.end(), text.toStdString()) !=
+        this->usedNames.end())
+      {
+        this->Internals->Ui.ErrorText->setText("Preset name already taken.");
+        this->Internals->Ui.PresetError->show();
+      }
+      else if (text == "Custom defaults")
+      {
+        this->Internals->Ui.ErrorText->setText("Invalid preset name.");
+        this->Internals->Ui.PresetError->show();
+      }
+      else
+      {
+        isValid = true;
+        this->Internals->Ui.PresetError->hide();
+      }
+
+      // Don't allow user to use an empty preset name
+      this->Internals->Ui.ButtonBox->button(QDialogButtonBox::StandardButton::Ok)
+        ->setDisabled(text.isEmpty() || !isValid);
+    });
+
+  this->Internals->Ui.PresetError->hide();
+  this->Internals->Ui.ButtonBox->button(QDialogButtonBox::StandardButton::Ok)->setDisabled(true);
 }
 
 //-----------------------------------------------------------------------------
@@ -53,3 +85,9 @@ void pqNewPresetDialog::accept()
 
 //-----------------------------------------------------------------------------
 pqNewPresetDialog::~pqNewPresetDialog() = default;
+
+//-----------------------------------------------------------------------------
+void pqNewPresetDialog::setUsedNames(const std::vector<std::string>& names)
+{
+  this->usedNames = names;
+}

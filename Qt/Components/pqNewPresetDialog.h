@@ -26,15 +26,17 @@ public:
    */
   const QString& name() { return this->Name; }
 
-public Q_SLOTS:
+  /**
+   * Set used preset names for input validation
+   */
+  void setUsedNames(const std::vector<std::string>& names);
+
+public Q_SLOTS: // NOLINT(readability-redundant-access-specifiers)
   /**
    * Store the name of the preset after accept.
    * This slot is connected in pqPropertiesPanel to add a new preset
    */
   void accept() override;
-
-protected:
-  QString Name;
 
 private:
   Q_DISABLE_COPY(pqNewPresetDialog)
