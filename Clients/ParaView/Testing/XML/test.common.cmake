@@ -1103,6 +1103,7 @@ list (APPEND TESTS_WITHOUT_BASELINES
   CSVPreview.xml
   ChangeFileNameReaction.xml
   CustomOutputFormat.xml
+  DefaultPreset.xml
   ExplodeDataSet.xml
   ExpressionsDialog.xml
   ExpressionsExporter.xml
@@ -1132,6 +1133,7 @@ list (APPEND TESTS_WITHOUT_BASELINES
   ReflectBackwardCompat.xml
   ReloadCGNSFile.xml
   RenderViewUpdateLOD.xml
+  SaveApplyPreset.xml
   SearchBox.xml
   ServerConnectDialog.xml
   SettingsHiddenSavedDefault.xml
@@ -2042,6 +2044,7 @@ set (ColorAnnotationsVisibilitiesAndOpacities_FORCE_SERIAL TRUE) # since this us
 set (Contour_FORCE_SERIAL TRUE) # since this uses popup-menu
 set (CSVPreview_FORCE_SERIAL TRUE) # since this uses popup-menu
 set (CustomViewpoints_FORCE_SERIAL TRUE)
+set (DefaultPreset_FORCE_SERIAL TRUE) # since this uses popup-menu
 set (DefaultReadersSetting_FORCE_SERIAL TRUE)  # since this uses popup-menu
 set (DelimitedTextReader_FORCE_SERIAL TRUE) # since this uses popup-menu
 set (DynamicFieldDataDomain_FORCE_SERIAL TRUE) # since this uses popup-menu
@@ -2088,6 +2091,7 @@ set (ReadPartitionedCGNS_FORCE_SERIAL TRUE)  # since this uses popup-menu
 set (RecentFiles_FORCE_SERIAL TRUE) # use key events
 set (RecentFilesHardFilename_FORCE_SERIAL TRUE) # use key events
 set (SPTimeseries_FORCE_SERIAL TRUE)  # since this uses popup-menu
+set (SaveApplyPreset_FORCE_SERIAL TRUE) # since this uses popup-menu
 set (SaveColorMap_FORCE_SERIAL TRUE) # Uses inline edit popups
 set (SaveCSV_FORCE_SERIAL TRUE) # since this uses popup-menu
 set (SaveMultiBlockCSV_FORCE_SERIAL TRUE) # since this uses popup-menu
