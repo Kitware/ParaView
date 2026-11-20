@@ -118,6 +118,13 @@ public:
    */
   void SetLogName(const std::string&) override;
 
+  /**
+   * Returns the internal representation that renders the extracted selection
+   * geometry. Use it with vtkPVView::GetDeliveredPiece() to inspect the
+   * selection geometry delivered to the rendering process.
+   */
+  vtkGetObjectMacro(GeometryRepresentation, vtkGeometryRepresentation);
+
 protected:
   vtkSelectionRepresentation();
   ~vtkSelectionRepresentation() override;
