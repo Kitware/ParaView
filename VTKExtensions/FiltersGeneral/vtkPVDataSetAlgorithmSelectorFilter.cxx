@@ -72,6 +72,11 @@ int vtkPVDataSetAlgorithmSelectorFilter::ProcessRequest(
     vtkAlgorithm* activeFilterToUse = this->GetActiveFilter();
     if (activeFilterToUse)
     {
+      if (!this->GetAbortOutput())
+      {
+        activeFilterToUse->AbortExecuteOff();
+        activeFilterToUse->AbortOutputOff();
+      }
       vtkDebugMacro("Executing: " << activeFilterToUse->GetClassName());
       return activeFilterToUse->ProcessRequest(request, inputVector, outputVector);
     }
@@ -100,6 +105,11 @@ int vtkPVDataSetAlgorithmSelectorFilter::ProcessRequest(
 
     if (activeFilterToUse)
     {
+      if (!this->GetAbortOutput())
+      {
+        activeFilterToUse->AbortExecuteOff();
+        activeFilterToUse->AbortOutputOff();
+      }
       return activeFilterToUse->ProcessRequest(request, inputVector, outputVector);
     }
     else
