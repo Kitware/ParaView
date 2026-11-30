@@ -3,34 +3,29 @@
 
 #include "PagosaAdaptor.h"
 
-#include "FortranAdaptorAPI.h"
 #include "vtkCPAdaptorAPI.h"
 #include "vtkCPDataDescription.h"
 #include "vtkCPInputDataDescription.h"
-#include "vtkCPProcessor.h"
 #include "vtkCellData.h"
 #include "vtkCellType.h"
-#include "vtkCompositeDataIterator.h"
 #include "vtkDataSet.h"
 #include "vtkFloatArray.h"
 #include "vtkImageData.h"
-#include "vtkMultiBlockDataSet.h"
 #include "vtkNew.h"
 #include "vtkNonOverlappingAMR.h"
+#include "vtkPartitionedDataSet.h"
+#include "vtkPartitionedDataSetCollection.h"
 #include "vtkPointData.h"
 #include "vtkStringArray.h"
 #include "vtkUniformGrid.h"
 #include "vtkUnsignedCharArray.h"
 #include "vtkUnstructuredGrid.h"
 
-#include <iostream>
 #include <vector>
 
 #if VTK_MODULE_ENABLE_ParaView_PythonCatalyst
 #include "FortranPythonAdaptorAPI.h"
 #endif
-
-#define VTK_CREATE(type, name) vtkSmartPointer<type> name = vtkSmartPointer<type>::New()
 
 /*
  * Pagosa is a simulation code.  It is a closed source code.  A copy of the Physics
@@ -65,13 +60,13 @@ void setcoprocessorgeometry_(int* mx, int* my, int* mz, double* x0, double* y0, 
   double origin[3] = { *x0, *y0, *z0 };
   double spacing[3] = { *dx, *dy, *dz };
 
-  vtkUniformGrid* img = vtkUniformGrid::New();
+  vtkNew<vtkUniformGrid> img;
   img->SetDimensions(ndim);
   img->SetOrigin(origin);
   img->SetSpacing(spacing);
 
   // Nonoverlapping AMR has just one level and a block per processor
-  vtkNonOverlappingAMR* grid = vtkNonOverlappingAMR::New();
+  vtkNew<vtkNonOverlappingAMR> grid;
   std::vector<unsigned int> blocksPerLevel = { static_cast<unsigned int>(*tot_pes) };
   grid->Initialize(blocksPerLevel);
   grid->SetGridDescription(vtkStructuredData::VTK_STRUCTURED_XYZ_GRID);
@@ -80,15 +75,17 @@ void setcoprocessorgeometry_(int* mx, int* my, int* mz, double* x0, double* y0, 
   grid->SetDataSet(level, blockId, img);
 
   // Unstructured grid will hold the marker information currently in .cosmo
-  vtkMultiBlockDataSet* mgrid = vtkMultiBlockDataSet::New();
-  mgrid->SetNumberOfBlocks(1);
-  vtkUnstructuredGrid* ugrid = vtkUnstructuredGrid::New();
+  vtkNew<vtkPartitionedDataSetCollection> mgrid;
+  mgrid->SetNumberOfPartitionedDataSets(1);
+  vtkNew<vtkPartitionedDataSet> pds;
+  vtkNew<vtkUnstructuredGrid> ugrid;
   ugrid->Initialize();
-  mgrid->SetBlock(0, ugrid);
+  pds->SetPartition(0, ugrid);
+  mgrid->SetPartitionedDataSet(0, pds);
 
   // Add FieldData array for vline2 Annotation
   vtkStdString nframeStr(nframe, *nframelen);
-  VTK_CREATE(vtkStringArray, nframeArray);
+  vtkNew<vtkStringArray> nframeArray;
   nframeArray->SetName("Frame");
   nframeArray->SetNumberOfComponents(1);
   nframeArray->SetNumberOfTuples(1);
@@ -98,7 +95,7 @@ void setcoprocessorgeometry_(int* mx, int* my, int* mz, double* x0, double* y0, 
 
   // Add FieldData array for the vline Annotation
   vtkStdString versionStr(version, *versionlen);
-  VTK_CREATE(vtkStringArray, versionArray);
+  vtkNew<vtkStringArray> versionArray;
   versionArray->SetName("Version");
   versionArray->SetNumberOfComponents(1);
   versionArray->SetNumberOfTuples(1);
@@ -107,7 +104,7 @@ void setcoprocessorgeometry_(int* mx, int* my, int* mz, double* x0, double* y0, 
   mgrid->GetFieldData()->AddArray(versionArray);
 
   // Add FieldData array for cycle number annotation
-  VTK_CREATE(vtkIntArray, cycleArray);
+  vtkNew<vtkIntArray> cycleArray;
   cycleArray->SetName("CycleNumber");
   cycleArray->SetNumberOfComponents(1);
   cycleArray->SetNumberOfTuples(1);
@@ -116,7 +113,7 @@ void setcoprocessorgeometry_(int* mx, int* my, int* mz, double* x0, double* y0, 
   mgrid->GetFieldData()->AddArray(cycleArray);
 
   // Add FieldData array for simulation time annotation
-  VTK_CREATE(vtkFloatArray, simTimeArray);
+  vtkNew<vtkFloatArray> simTimeArray;
   simTimeArray->SetName("SimulationTime");
   simTimeArray->SetNumberOfComponents(1);
   simTimeArray->SetNumberOfTuples(1);
@@ -131,8 +128,6 @@ void setcoprocessorgeometry_(int* mx, int* my, int* mz, double* x0, double* y0, 
   vtkCPAdaptorAPI::GetCoProcessorData()
     ->GetInputDescriptionByName("MarkerPointData")
     ->SetGrid(mgrid);
-
-  ugrid->Delete();
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -237,10 +232,10 @@ void addgridfield_(
 void setmarkergeometry_(int* nvp, char* nframe, int* nframelen, char* version, int* versionlen,
   int* cycleNum, double* simTime)
 {
-  vtkMultiBlockDataSet* mgrid = vtkMultiBlockDataSet::SafeDownCast(
+  vtkPartitionedDataSetCollection* mgrid = vtkPartitionedDataSetCollection::SafeDownCast(
     vtkCPAdaptorAPI::GetCoProcessorData()->GetInputDescriptionByName("MarkerPointData")->GetGrid());
 
-  vtkUnstructuredGrid* ugrid = vtkUnstructuredGrid::SafeDownCast(mgrid->GetBlock(0));
+  vtkUnstructuredGrid* ugrid = vtkUnstructuredGrid::SafeDownCast(mgrid->GetPartition(0, 0));
 
   // Set FieldData array for vline2 annotation
   vtkStdString nframeStr(nframe, *nframelen);
@@ -278,14 +273,12 @@ void setmarkergeometry_(int* nvp, char* nframe, int* nframelen, char* version, i
   ugrid->Initialize();
 
   // Allocate points and cells for all markers, but don't fill in
-  vtkPoints* points = vtkPoints::New();
+  vtkNew<vtkPoints> points;
   points->SetDataTypeToFloat();
   points->Reserve(numberOfMarkers);
 
   ugrid->Allocate(numberOfMarkers);
   ugrid->SetPoints(points);
-
-  points->Delete();
 }
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -296,9 +289,9 @@ void setmarkergeometry_(int* nvp, char* nframe, int* nframelen, char* version, i
 
 void addmarkergeometry_(int* numberAdded, float* xloc, float* yloc, float* zloc)
 {
-  vtkMultiBlockDataSet* mgrid = vtkMultiBlockDataSet::SafeDownCast(
+  vtkPartitionedDataSetCollection* mgrid = vtkPartitionedDataSetCollection::SafeDownCast(
     vtkCPAdaptorAPI::GetCoProcessorData()->GetInputDescriptionByName("MarkerPointData")->GetGrid());
-  vtkUnstructuredGrid* ugrid = vtkUnstructuredGrid::SafeDownCast(mgrid->GetBlock(0));
+  vtkUnstructuredGrid* ugrid = vtkUnstructuredGrid::SafeDownCast(mgrid->GetPartition(0, 0));
 
   // Get pointers to points and cells which were allocated but not inserted
   vtkPoints* points = ugrid->GetPoints();
@@ -322,9 +315,9 @@ void addmarkergeometry_(int* numberAdded, float* xloc, float* yloc, float* zloc)
 
 void addmarkerscalarfield_(char* fname, int* len, int* numberAdded, float* data)
 {
-  vtkMultiBlockDataSet* mgrid = vtkMultiBlockDataSet::SafeDownCast(
+  vtkPartitionedDataSetCollection* mgrid = vtkPartitionedDataSetCollection::SafeDownCast(
     vtkCPAdaptorAPI::GetCoProcessorData()->GetInputDescriptionByName("MarkerPointData")->GetGrid());
-  vtkUnstructuredGrid* ugrid = vtkUnstructuredGrid::SafeDownCast(mgrid->GetBlock(0));
+  vtkUnstructuredGrid* ugrid = vtkUnstructuredGrid::SafeDownCast(mgrid->GetPartition(0, 0));
 
   // Get the data array for this variable
   vtkStdString varName(fname, *len);
@@ -334,12 +327,11 @@ void addmarkerscalarfield_(char* fname, int* len, int* numberAdded, float* data)
   // If it doesn't exist, create and size, and refetch
   if (dataArray == nullptr)
   {
-    vtkFloatArray* arr = vtkFloatArray::New();
+    vtkNew<vtkFloatArray> arr;
     arr->SetName(varName.c_str());
     arr->SetNumberOfComponents(1);
     arr->ReserveTuples(numberOfMarkers);
     ugrid->GetPointData()->AddArray(arr);
-    arr->Delete();
     dataArray = vtkFloatArray::SafeDownCast(ugrid->GetPointData()->GetArray(varName.c_str()));
   }
 
@@ -359,9 +351,9 @@ void addmarkerscalarfield_(char* fname, int* len, int* numberAdded, float* data)
 void addmarkervectorfield_(
   char* fname, int* len, int* numberAdded, float* data0, float* data1, float* data2)
 {
-  vtkMultiBlockDataSet* mgrid = vtkMultiBlockDataSet::SafeDownCast(
+  vtkPartitionedDataSetCollection* mgrid = vtkPartitionedDataSetCollection::SafeDownCast(
     vtkCPAdaptorAPI::GetCoProcessorData()->GetInputDescriptionByName("MarkerPointData")->GetGrid());
-  vtkUnstructuredGrid* ugrid = vtkUnstructuredGrid::SafeDownCast(mgrid->GetBlock(0));
+  vtkUnstructuredGrid* ugrid = vtkUnstructuredGrid::SafeDownCast(mgrid->GetPartition(0, 0));
 
   // Get the data array for this variable
   vtkStdString varName(fname, *len);
@@ -371,12 +363,11 @@ void addmarkervectorfield_(
   // If it doesn't exist, create and size, and refetch
   if (dataArray == nullptr)
   {
-    vtkFloatArray* arr = vtkFloatArray::New();
+    vtkNew<vtkFloatArray> arr;
     arr->SetName(varName.c_str());
     arr->SetNumberOfComponents(3);
     arr->ReserveTuples(numberOfMarkers);
     ugrid->GetPointData()->AddArray(arr);
-    arr->Delete();
     dataArray = vtkFloatArray::SafeDownCast(ugrid->GetPointData()->GetArray(varName.c_str()));
   }
 
@@ -400,9 +391,9 @@ void addmarkervectorfield_(
 void addmarkertensorfield_(char* fname, int* len, int* numberAdded, float* data0, float* data1,
   float* data2, float* data3, float* data4, float* data5)
 {
-  vtkMultiBlockDataSet* mgrid = vtkMultiBlockDataSet::SafeDownCast(
+  vtkPartitionedDataSetCollection* mgrid = vtkPartitionedDataSetCollection::SafeDownCast(
     vtkCPAdaptorAPI::GetCoProcessorData()->GetInputDescriptionByName("MarkerPointData")->GetGrid());
-  vtkUnstructuredGrid* ugrid = vtkUnstructuredGrid::SafeDownCast(mgrid->GetBlock(0));
+  vtkUnstructuredGrid* ugrid = vtkUnstructuredGrid::SafeDownCast(mgrid->GetPartition(0, 0));
 
   // Get the data array for this variable
   vtkStdString varName(fname, *len);
@@ -412,12 +403,11 @@ void addmarkertensorfield_(char* fname, int* len, int* numberAdded, float* data0
   // If it doesn't exist, create and size, and refetch
   if (dataArray == nullptr)
   {
-    vtkFloatArray* arr = vtkFloatArray::New();
+    vtkNew<vtkFloatArray> arr;
     arr->SetName(varName.c_str());
     arr->SetNumberOfComponents(6);
     arr->ReserveTuples(numberOfMarkers);
     ugrid->GetPointData()->AddArray(arr);
-    arr->Delete();
     dataArray = vtkFloatArray::SafeDownCast(ugrid->GetPointData()->GetArray(varName.c_str()));
   }
 
