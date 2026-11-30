@@ -26,6 +26,7 @@ if not smtesting.DoRegressionTesting(RenderView1.SMProxy):
     sys.exit(1)
 
 counter = 0
+Hide(e) # Hide this so it doesn't overlap with s for interactive selections
 
 
 def CheckSelection(numPoints=None, numCells=None):
