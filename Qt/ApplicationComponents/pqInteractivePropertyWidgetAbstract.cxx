@@ -329,6 +329,12 @@ void pqInteractivePropertyWidgetAbstract::showEvent(QShowEvent*)
 //-----------------------------------------------------------------------------
 void pqInteractivePropertyWidgetAbstract::updateWidgetVisibility()
 {
+  // If the widget is disabled, make sure nothing is triggered
+  if (!this->isEnabled())
+  {
+    return;
+  }
+
   bool visible = this->isSelected() && this->isWidgetVisible() && this->view();
   vtkSMProxy* wdgProxy = this->internalWidgetProxy();
   assert(wdgProxy);
