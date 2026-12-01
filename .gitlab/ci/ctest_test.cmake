@@ -37,6 +37,8 @@ list(APPEND test_exclusions
   "\\.ComparativeViewOverlay$"
   # https://gitlab.kitware.com/paraview/paraview/-/issues/17941
   "^paraviewPython-TestGeometryBoundsClobber$"
+  # https://gitlab.kitware.com/paraview/paraview/-/work_items/23469
+  "^paraviewPython-FidesWriterAdiosConfig$"
   )
 
 if ("$ENV{CMAKE_CONFIGURATION}" MATCHES "_mpi")
