@@ -21,12 +21,11 @@ def CreateCoProcessor():
       grid = adaptorinput.GetClientSideObject().GetOutputDataObject(0)
       fileName = dumpPath + "/insitu/GridCellData_{time}.vth"
       writer = coprocessor.CreateWriter( XMLHierarchicalBoxDataWriter, fileName, 1 )
-#     writer = coprocessor.CreateWriter(vtkXMLPUniformGridAMRWriter, fileName, 1 )
 
       adaptorinput2 = coprocessor.CreateProducer( datadescription, "MarkerPointData" )
       grid2 = adaptorinput2.GetClientSideObject().GetOutputDataObject(0)
-      fileName2 = dumpPath + "/insitu/MarkerPointData_{time}.vtm"
-      writer2 = coprocessor.CreateWriter( XMLMultiBlockDataWriter, fileName2, 1 )
+      fileName2 = dumpPath + "/insitu/MarkerPointData_{time}.vtpc"
+      writer2 = coprocessor.CreateWriter( XMLPartitionedDataSetCollectionWriter, fileName2, 1 )
 
     return Pipeline()
 
@@ -78,8 +77,8 @@ def DoCoProcessing(datadescription):
     coprocessor.UpdateProducers(datadescription)
 
     # Write output data, if appropriate.
-#   print 'WRITE VTM FILES ',datadescription.GetTimeStep()
-    coprocessor.WriteData(datadescription);
+#   print 'WRITE VTPC FILES ',datadescription.GetTimeStep()
+    coprocessor.WriteData(datadescription)
 
     # Write image capture (Last arg: rescale lookup table), if appropriate.
     coprocessor.WriteImages(datadescription, rescale_lookuptable=False)
