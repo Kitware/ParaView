@@ -1391,7 +1391,7 @@
         </Hints>
       </DoubleVectorProperty>
       <DoubleVectorProperty command="SetBackground2"
-                            default_values="0 0 0.165"
+                            default_values="0.847058824 0.827450980 0.815686275"
                             name="Background2"
                             label="Background 2"
                             panel_widget="color_selector"
