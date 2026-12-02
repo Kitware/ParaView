@@ -6,6 +6,7 @@ import paraview.simple as pvsimple
 can_savecinema = True
 try:
     from vtkmodules.numpy_interface.algorithms import *
+    from vtkmodules.vtkParallelMPI4Py import vtkMPI4PyCommunicator
     from mpi4py import MPI
 except:
     can_savecinema = False
