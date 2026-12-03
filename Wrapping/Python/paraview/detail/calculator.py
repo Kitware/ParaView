@@ -11,7 +11,12 @@ except ImportError:
 import paraview
 import vtkmodules.numpy_interface.dataset_adapter as dsa
 from vtkmodules.numpy_interface.algorithms import *
-# -- this will import vtkMultiProcessController and vtkMPI4PyCommunicator
+try:
+    from vtkmodules.vtkParallelCore import vtkMultiProcessController
+    from vtkmodules.vtkParallelMPI4Py import vtkMPI4PyCommunicator
+except ImportError:
+    vtkMultiProcessController = None
+    vtkMPI4PyCommunicator = None
 
 from paraview.vtk import vtkDataObject, vtkDoubleArray, vtkSelectionNode, vtkSelection, vtkStreamingDemandDrivenPipeline
 from paraview.modules import vtkPVVTKExtensionsFiltersPython
