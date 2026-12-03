@@ -121,6 +121,7 @@ paraview_add_test_python(
   AppendDatasetsPolyData.py
   AutoConvertMultiBlockDataSetsCompatibility.py
   AutoConvertMultiBlockDataSetsState.py
+  AutoConvertMultiBlockDataSetsStateFiles.py
   ClipSliceAMR.py
   CopyProperties.py
   GlyphAMR.py
