@@ -682,8 +682,9 @@ int vtkSMStateLoader::LoadStateInternal(vtkPVXMLElement* parent)
   this->ServerManagerStateElement = rootElement;
 
   // The state records if vtkMultiBlockDataSets were converted when it was saved.
+  // A state without the record is treated as saved without the conversion.
   const char* savedAutoConvert = rootElement->GetAttribute("auto_convert_multiblock_datasets");
-  if (savedAutoConvert && strcmp(savedAutoConvert, "0") == 0)
+  if (!savedAutoConvert || strcmp(savedAutoConvert, "0") == 0)
   {
     this->Internal->DisableAutoConvertMultiBlockDataSetsForNewProxies = true;
   }
