@@ -1,5 +1,12 @@
+# LEGACY
+
+These example are legacy and work with Catalyst1.
+Prefer using Catalyst2 instead:
+
+https://catalyst-in-situ.readthedocs.io/en/latest/index.html
+
 # Catalyst Examples Contents
-This repository gives examples of how to use ParaView Catalyst (www.paraview.org/in-situ)
+This repository gives examples of how to use ParaView Catalyst (https://www.paraview.org/files/catalyst/docs/ParaViewCatalystUsersGuide_v2.pdf)
 for in situ analysis and visualization. For assistance, please visit the Discourse page
 at discourse.paraview.org.
 
