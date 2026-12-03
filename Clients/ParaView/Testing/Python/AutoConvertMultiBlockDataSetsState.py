@@ -47,19 +47,20 @@ def editState(path, version=None, removeAutoConvert=False):
     return path
 
 
-def loadedDataType(path):
+def loadedDataType(path, autoConvert=1):
     ResetSession()
-    setAutoConvert(1)
+    setAutoConvert(autoConvert)
     LoadState(path)
     group = FindSource("Group")
     group.UpdatePipeline()
     return group.GetDataInformation().GetDataSetTypeAsString()
 
 
-def check(description, path, expected):
-    dataType = loadedDataType(path)
-    assert dataType == expected, "%s: expected %s, got %s" % (
+def check(description, path, expected, autoConvert=1):
+    dataType = loadedDataType(path, autoConvert)
+    assert dataType == expected, "%s (setting %d): expected %s, got %s" % (
         description,
+        autoConvert,
         expected,
         dataType,
     )
@@ -82,3 +83,16 @@ old = editState(
     saveState("old", 1, False), version="6.2.0", removeAutoConvert=True
 )
 check("pre-6.3 state", old, "vtkMultiBlockDataSet")
+
+# A state saved with the conversion follows the setting at load time.
+check("6.3 state", current, "vtkMultiBlockDataSet", autoConvert=0)
+
+# A state saved without the conversion is never converted.
+check("state saved without conversion", notConverted, "vtkMultiBlockDataSet", autoConvert=0)
+
+# A state without the record is treated as saved without the conversion.
+noRecord = editState(
+    saveState("noRecord", 1, False), version="6.3.0", removeAutoConvert=True
+)
+check("6.3 state without the record", noRecord, "vtkMultiBlockDataSet")
+check("6.3 state without the record", noRecord, "vtkMultiBlockDataSet", autoConvert=0)
