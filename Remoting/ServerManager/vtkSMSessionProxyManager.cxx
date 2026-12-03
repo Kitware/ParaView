@@ -43,6 +43,7 @@
 #include "vtksys/RegularExpression.hxx"
 
 #include <cassert>
+#include <iostream>
 #include <map>
 #include <set>
 #include <sstream>

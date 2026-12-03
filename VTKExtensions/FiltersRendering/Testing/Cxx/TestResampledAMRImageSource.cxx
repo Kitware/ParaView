@@ -13,6 +13,7 @@
 #include "vtkResampledAMRImageSource.h"
 #include "vtkTesting.h"
 
+#include <iostream>
 #include <string>
 
 #define TEST_SUCCESS 0

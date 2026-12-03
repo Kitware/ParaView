@@ -11,7 +11,7 @@
 #include "vtkStringFormatter.h"
 #include "vtkStringScanner.h"
 
-// #include <iostream>
+#include <iostream>
 #include <vtk_cli11.h>
 #include <vtksys/SystemInformation.hxx>
 #include <vtksys/SystemTools.hxx>

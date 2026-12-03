@@ -13,6 +13,7 @@
 #include "vtkTesting.h"
 #include "vtkXMLUniformGridAMRReader.h"
 
+#include <iostream>
 #include <string>
 
 #define TEST_SUCCESS 0

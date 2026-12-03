@@ -134,6 +134,8 @@ int pwrite(unsigned int fd, const void* buf, size_t count, int offset)
 }
 #endif
 
+#include <iostream>
+
 using namespace std;
 
 namespace gio

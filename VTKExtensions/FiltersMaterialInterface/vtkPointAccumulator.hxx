@@ -16,6 +16,7 @@
 
 #include "vtkPoints.h"
 #include <exception>
+#include <iostream>
 
 template <typename T_CPP, class T_VTK>
 class vtkPointAccumulator

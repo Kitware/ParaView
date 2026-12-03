@@ -14,6 +14,7 @@
 #include "vtkSMComparativeAnimationCueProxy.h"
 #include "vtkSmartPointer.h"
 #include <cassert>
+#include <iostream>
 
 #define ERROR(msg)                                                                                 \
   std::cerr << "ERROR: " msg << endl;                                                              \
