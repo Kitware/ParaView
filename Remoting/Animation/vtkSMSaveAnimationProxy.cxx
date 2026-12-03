@@ -445,6 +445,20 @@ bool vtkSMSaveAnimationProxy::WriteAnimation(const char* filename, vtkTypeUInt32
     return false;
   }
 
+  // progressManager disable views,
+  // make sure there are enable in order to be able to use them
+  if (layout)
+  {
+    for (vtkSMViewProxy* localView : layout->GetViews())
+    {
+      localView->EnableOn();
+    }
+  }
+  else // if (view)
+  {
+    view->EnableOn();
+  }
+
   // Enforce any restrictions on the image size based on the file format
   this->EnforceSizeRestrictions(filename);
 

@@ -49,6 +49,7 @@ public:
   ///@{
   /**
    * Enable/Disable a view.
+   * When disabled, a view does not still/interactive render
    */
   vtkSetMacro(Enable, bool);
   vtkGetMacro(Enable, bool);
@@ -318,8 +319,6 @@ protected:
   vtkSetStringMacro(DefaultRepresentationName);
   char* DefaultRepresentationName;
 
-  bool Enable;
-
 private:
   vtkSMViewProxy(const vtkSMViewProxy&) = delete;
   void operator=(const vtkSMViewProxy&) = delete;
@@ -334,6 +333,8 @@ private:
 
   friend class vtkSMViewProxyNS::WindowToImageFilter;
   friend class vtkSMViewProxyNS::CaptureHelper;
+
+  bool Enable = true;
 };
 
 #endif

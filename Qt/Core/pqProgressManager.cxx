@@ -12,6 +12,7 @@
 #include "pqCoreUtilities.h"
 #include "pqServer.h"
 #include "pqServerManagerModel.h"
+#include "pqView.h"
 #include "vtkAlgorithm.h"
 #include "vtkCommand.h"
 #include "vtkOutputWindow.h"
@@ -20,6 +21,7 @@
 #include "vtkPVProgressHandler.h"
 #include "vtkSMSession.h"
 #include "vtkSMSourceProxy.h"
+#include "vtkSMViewProxy.h"
 #include "vtkTimerLog.h"
 
 //-----------------------------------------------------------------------------
@@ -124,6 +126,9 @@ void pqProgressManager::setEnableAbort(bool enable)
     return;
   }
 
+  pqApplicationCore* core = pqApplicationCore::instance();
+  pqServerManagerModel* smModel = core->getServerManagerModel();
+
   if (enable)
   {
     // Disable everything that is enabled, except non blockable objects
@@ -146,6 +151,13 @@ void pqProgressManager::setEnableAbort(bool enable)
       {
         widget->setDisabled(true);
       }
+    }
+
+    // Also disable all views
+    Q_FOREACH (pqView* view, smModel->findItems<pqView*>())
+    {
+      vtkSMViewProxy* viewProxy = view->getViewProxy();
+      viewProxy->EnableOff();
     }
   }
   else
@@ -170,6 +182,14 @@ void pqProgressManager::setEnableAbort(bool enable)
       this->FocusWidgetForAbort->setFocus(Qt::OtherFocusReason);
     }
     this->FocusWidgetForAbort = nullptr;
+
+    // Also reenable all views, and render to make sure they are up to date
+    Q_FOREACH (pqView* view, smModel->findItems<pqView*>())
+    {
+      vtkSMViewProxy* viewProxy = view->getViewProxy();
+      viewProxy->EnableOn();
+      viewProxy->StillRender();
+    }
   }
 
   Q_EMIT this->enableAbort(enable);

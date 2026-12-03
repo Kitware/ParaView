@@ -292,7 +292,6 @@ vtkSMViewProxy::vtkSMViewProxy()
 {
   this->SetLocation(vtkProcessModule::CLIENT_AND_SERVERS);
   this->DefaultRepresentationName = nullptr;
-  this->Enable = true;
   this->InRender = false;
   this->DeliveryManager = nullptr;
 }
@@ -341,6 +340,11 @@ void vtkSMViewProxy::CreateVTKObjects()
 //----------------------------------------------------------------------------
 void vtkSMViewProxy::StillRender()
 {
+  if (!this->Enable)
+  {
+    return;
+  }
+
   // avoid recursive rendering calls
   // see paraview/paraview#21400
   if (this->InRender)
@@ -411,6 +415,11 @@ void vtkSMViewProxy::StillRender()
 //----------------------------------------------------------------------------
 void vtkSMViewProxy::InteractiveRender()
 {
+  if (!this->Enable)
+  {
+    return;
+  }
+
   // avoid recursive rendering calls
   // see paraview/paraview#21400
   if (this->InRender)
