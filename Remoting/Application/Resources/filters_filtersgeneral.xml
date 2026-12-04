@@ -284,6 +284,20 @@
         <Documentation>This property specifies the input to the Level Scalars
         filter.</Documentation>
       </InputProperty>
+      <IntVectorProperty command="SetTraverseSubTree"
+                         default_values="0"
+                         name="TraverseSubTree"
+                         number_of_elements="1">
+        <BooleanDomain name="bool" />
+        <Documentation>If set to true, sub trees will be traversed.</Documentation>
+      </IntVectorProperty>
+      <IntVectorProperty command="SetVisitOnlyLeaves"
+                         default_values="0"
+                         name="VisitOnlyLeaves"
+                         number_of_elements="1">
+        <BooleanDomain name="bool" />
+        <Documentation>If set to true, only leaves will be visited, skipping non-leaves.</Documentation>
+      </IntVectorProperty>
     </SourceProxy>
       <!-- End BlockIds -->
     <!-- ==================================================================== -->

@@ -1027,6 +1027,7 @@ set(ZoomToData_TIMEOUT 150)
 # Test without baselines and could only run in built-in mode.
 list(APPEND TEST_WITHOUT_BASELINES_CLIENT_ONLY
   AMRInterface.xml
+  BlockIds.xml
   CellGridSpreadSheetViewClient.xml
   CellQualityForPixel.xml
   ComputeArrayMagnitudeSetting.xml
