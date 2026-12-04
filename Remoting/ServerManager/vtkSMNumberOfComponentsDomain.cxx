@@ -10,6 +10,8 @@
 #include "vtkSMDomainIterator.h"
 #include "vtkSMInputArrayDomain.h"
 #include "vtkSMInputProperty.h"
+#include "vtkSMProperty.h"
+#include "vtkSMPropertyHelper.h"
 #include "vtkSMSourceProxy.h"
 #include "vtkSMStringVectorProperty.h"
 
@@ -196,6 +198,12 @@ void vtkSMNumberOfComponentsDomain::Update(
     if (this->EnableMagnitude && ai->GetNumberOfComponents() > 1)
     {
       this->AddEntry("Magnitude", ai->GetNumberOfComponents());
+    }
+    if (!this->InitialComponent.empty())
+    {
+      vtkSMPropertyHelper(this->GetProperty()).Set(this->InitialComponent.c_str());
+      this->GetProperty()->GetParent()->UpdateProperty(this->GetProperty()->GetXMLName());
+      this->InitialComponent = "";
     }
     this->DomainModified();
   }

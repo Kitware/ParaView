@@ -1330,10 +1330,6 @@ class EnumerationProperty(VectorProperty):
     """Subclass of VectorProperty that is applicable for enumeration type
     properties."""
 
-    def __init__(self, proxy, smproperty):
-        VectorProperty.__init__(self, proxy, smproperty)
-        self._observerTag = -1
-
     def GetElement(self, index):
         """Returns the text for the given element if available. Returns
         the numerical values otherwise."""
@@ -1356,31 +1352,18 @@ class EnumerationProperty(VectorProperty):
                     raise ValueError("%s is not a valid value." % value)
         return VectorProperty.ConvertValue(self, value)
 
-    def _deferredSetData(self, caller, obj):
-        if self._observerTag > -1:
-            self.SMProperty.RemoveObserver(self._observerTag)
-            self._observerTag = -1
-
-        if type(self.storedValue) == str:
-            domain = self.SMProperty.FindDomain("vtkSMEnumerationDomain")
-            if domain:
-                if not domain.HasEntryText(self.storedValue):
-                    raise ValueError("%s is not a valid value." % self.storedValue)
-
-        self.SetData(self.storedValue)
-
     def SetData(self, value):
         if type(value) == str:
             domain = self.SMProperty.FindDomain("vtkSMEnumerationDomain")
+            compDomain = self.SMProperty.FindDomain("vtkSMNumberOfComponentsDomain")
             if domain:
                 if domain.HasEntryText(value):
                     numeric = domain.GetEntryValueForText(value)
                     VectorProperty.SetData(self, numeric)
+                elif compDomain:
+                    compDomain.SetInitialComponent(value)
                 else:
-                    if self._observerTag > -1:
-                        self.SMProperty.RemoveObserver(self._deferredSetData)
-                    self._observerTag = self.SMProperty.AddObserver("DomainModifiedEvent", self._deferredSetData)
-                    self.storedValue = value
+                    raise ValueError("%s is not a valid value." % value)
         else:
             VectorProperty.SetData(self, value)
 

@@ -37,6 +37,22 @@ public:
    */
   void Update(vtkSMProperty* prop) override;
 
+  ///@{
+  /**
+   * Set the component name to use at initialization.
+   *
+   * The value is stored as text until the next Update,
+   * where it is used to set the Property value.
+   * After what InitialComponent is reset to an empty string.
+   *
+   * This is useful to set a value when the domain was not yet initialized
+   * from its input, but the component name is already known (typically in Python scripts)
+   * Default is empty.
+   */
+  vtkSetMacro(InitialComponent, std::string);
+  vtkGetMacro(InitialComponent, std::string);
+  ///@}
+
 protected:
   vtkSMNumberOfComponentsDomain();
   ~vtkSMNumberOfComponentsDomain() override;
@@ -57,6 +73,7 @@ private:
   void operator=(const vtkSMNumberOfComponentsDomain&) = delete;
 
   bool EnableMagnitude;
+  std::string InitialComponent;
 };
 
 #endif
