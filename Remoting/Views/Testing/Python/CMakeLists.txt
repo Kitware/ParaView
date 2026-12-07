@@ -74,6 +74,7 @@ paraview_add_test_python(
   TransferFunctionPresets.py
   TestSurfaceLIC.py
   RenderViewOSPRayParameters.py
+  ScalarBarRangeInvalidComponent.py
   )
 
 paraview_add_test_python(
