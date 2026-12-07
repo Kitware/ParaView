@@ -21,7 +21,6 @@
 #include "vtkPythonView.h"
 #include "vtkReductionFilter.h"
 
-#include <iostream>
 #include <map>
 
 class vtkPythonRepresentation::vtkPythonRepresentationInternal
