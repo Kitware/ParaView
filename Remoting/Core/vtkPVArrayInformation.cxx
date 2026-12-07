@@ -167,6 +167,12 @@ const double* vtkPVArrayInformation::GetComponentRange(int comp) const
 void vtkPVArrayInformation::GetComponentRange(int comp, double range[2]) const
 {
   auto r = this->GetComponentRange(comp);
+  if (!r)
+  {
+    range[0] = VTK_DOUBLE_MAX;
+    range[1] = -VTK_DOUBLE_MAX;
+    return;
+  }
   range[0] = r[0];
   range[1] = r[1];
 }
@@ -189,6 +195,12 @@ const double* vtkPVArrayInformation::GetComponentFiniteRange(int comp) const
 void vtkPVArrayInformation::GetComponentFiniteRange(int comp, double range[2]) const
 {
   auto r = this->GetComponentFiniteRange(comp);
+  if (!r)
+  {
+    range[0] = VTK_DOUBLE_MAX;
+    range[1] = -VTK_DOUBLE_MAX;
+    return;
+  }
   range[0] = r[0];
   range[1] = r[1];
 }
