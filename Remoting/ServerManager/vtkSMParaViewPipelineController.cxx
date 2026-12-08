@@ -6,6 +6,7 @@
 #include "vtkCommand.h"
 #include "vtkNew.h"
 #include "vtkObjectFactory.h"
+#include "vtkPVGeneralSettings.h"
 #include "vtkPVLogger.h"
 #include "vtkPVProxyDefinitionIterator.h"
 #include "vtkPVXMLElement.h"
@@ -1237,7 +1238,21 @@ bool vtkSMParaViewPipelineController::PostInitializeProxy(vtkSMProxy* proxy)
 
     // settings override any other initialization
     vtkSMSettings* settings = vtkSMSettings::GetInstance();
-    settings->GetProxySettings(proxy);
+    const std::string& defaultPreset = vtkPVGeneralSettings::GetInstance()->GetDefaultPreset();
+    if (defaultPreset == "Custom defaults")
+    {
+      settings->GetProxySettings(proxy, vtkSMSettings::GetUserPriority());
+    }
+    else if (defaultPreset == "Application defaults")
+    {
+      settings->GetProxySettings(proxy, vtkSMSettings::GetApplicationPriority());
+    }
+    else if (!defaultPreset.empty())
+    {
+      settings->AddActivePreset(defaultPreset, vtkSMSettings::GetPresetPriority());
+      settings->GetProxySettings(proxy, vtkSMSettings::GetPresetPriority());
+      settings->RemovePresetsFromCollection();
+    }
 
     proxy->UpdateVTKObjects();
   }
