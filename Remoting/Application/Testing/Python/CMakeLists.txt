@@ -33,6 +33,7 @@ set(PY_TESTS
   HTGReflectionFilterBackwardsCompatibilityTest.py,NO_VALID
   HTGVisibleLeavesSizeBackwardsCompatibilityTest.py,NO_VALID
   IntegrateAttributes.py,NO_VALID
+  IOSSReaderDynamicTopology.py,NO_VALID
   LocatorNonMergingBackwardsCompatibilityTest.py,NO_VALID
   LookupTable.py,NO_VALID
   MultiServer.py,NO_VALID
