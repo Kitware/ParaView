@@ -4,6 +4,7 @@
 #include "vtkMaterialInterfacePieceLoading.h"
 #include "vtkMaterialInterfaceUtilities.h"
 #include <algorithm>
+#include <iostream>
 #include <vector>
 using std::endl;
 using std::ostream;

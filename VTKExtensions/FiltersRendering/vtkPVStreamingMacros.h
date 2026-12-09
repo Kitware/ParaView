@@ -10,6 +10,8 @@
 #ifndef vtkPVStreamingMacros_h
 #define vtkPVStreamingMacros_h
 
+#include <iostream>
+
 // #ifndef NDEBUG
 //// vtkStreamingStatusMacro simply prints out debugging text. We define the macro
 //// as empty when NDEBUG is defined (i.e. building in release mode).

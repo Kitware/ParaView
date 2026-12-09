@@ -3,6 +3,8 @@
 #include "vtkClientServerInterpreter.h"
 #include "vtkClientServerStream.h"
 
+#include <iostream>
+
 class Server
 {
 public:

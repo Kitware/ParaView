@@ -11,7 +11,8 @@
 #include "vtkStringFormatter.h"
 #include "vtkStringScanner.h"
 
-// #include <iostream>
+#include <ostream>
+
 #include <vtk_cli11.h>
 #include <vtksys/SystemInformation.hxx>
 #include <vtksys/SystemTools.hxx>
@@ -681,5 +682,5 @@ void vtkRemotingCoreConfiguration::PrintSelf(ostream& os, vtkIndent indent)
   }
 
   os << indent << "DisplayConfiguration: " << endl;
-  this->DisplayConfiguration->PrintSelf(std::cout, indent.GetNextIndent());
+  this->DisplayConfiguration->PrintSelf(os, indent.GetNextIndent());
 }

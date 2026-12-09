@@ -28,6 +28,8 @@
 #include "pqCoreConfiguration.h"
 #include "pqCoreTestUtility.h"
 
+#include <iostream>
+
 // since we have only one instance at a time
 static pqPythonEventSourceImage* Instance = 0;
 bool SnapshotResult = false;

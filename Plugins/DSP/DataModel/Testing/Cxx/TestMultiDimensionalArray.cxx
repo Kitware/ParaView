@@ -9,6 +9,7 @@
 #include "vtkMultiDimensionalImplicitBackend.h"
 #include "vtkNew.h"
 
+#include <iostream>
 #include <memory>
 #include <numeric>
 
