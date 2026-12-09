@@ -365,12 +365,19 @@ void vtkSMScalarBarWidgetRepresentationProxy::GetRange(double range[2], int comp
       }
       vtkPVArrayInformation* info =
         vtkSMColorMapEditorHelper::GetArrayInformationForColorArray(proxy);
-      if (!info)
+      // Skip representations whose color array does not have the requested component.
+      // This can happen when arrays with different numbers of components share the same
+      // lookup table (same array name).
+      if (!info || component >= info->GetNumberOfComponents())
+      {
+        continue;
+      }
+      const double* localRange = info->GetComponentRange(component);
+      if (!localRange)
       {
         continue;
       }
       valid = true;
-      const double* localRange = info->GetComponentRange(component);
       min = std::min(min, localRange[0]);
       max = std::max(max, localRange[1]);
     }
@@ -401,12 +408,19 @@ void vtkSMScalarBarWidgetRepresentationProxy::GetRange(double range[2], int comp
       }
       vtkPVArrayInformation* info =
         vtkSMColorMapEditorHelper::GetBlockArrayInformationForColorArray(proxy, pair.first.second);
-      if (!info)
+      // Skip representations whose color array does not have the requested component.
+      // This can happen when arrays with different numbers of components share the same
+      // lookup table (same array name).
+      if (!info || component >= info->GetNumberOfComponents())
+      {
+        continue;
+      }
+      const double* localRange = info->GetComponentRange(component);
+      if (!localRange)
       {
         continue;
       }
       valid = true;
-      const double* localRange = info->GetComponentRange(component);
       min = std::min(min, localRange[0]);
       max = std::max(max, localRange[1]);
     }
