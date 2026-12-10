@@ -25,6 +25,7 @@ OPTIONAL_DEPENDS
   ParaView::VTKExtensionsExtraction
   ParaView::VTKExtensionsFiltersGeneral
   ParaView::VTKExtensionsIOCGNSWriter
+  VTK::cli11
   VTK::CommonComputationalGeometry
   VTK::DomainsChemistry
   VTK::FiltersAMR

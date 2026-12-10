@@ -29,6 +29,8 @@
 #include "vtksys/SystemInformation.hxx"
 #include "vtksys/SystemTools.hxx"
 
+#include <vtk_cli11.h>
+
 #include <cassert>
 #include <iostream>
 #include <sstream>
@@ -230,7 +232,22 @@ bool vtkInitializationHelper::InitializeGlobalOptions(
   bool previousAllowExtras = options->GetAllowExtras();
   options->SetStopOnUnrecognizedArgument(true);
   options->SetAllowExtras(true);
+
+  // Disable startup options (--state, --script, etc.) for the partial parse, before all options are
+  // known; otherwise a value belonging to a yet unknown option can be interpreted as a positional
+  // filename and fail parsing.
+  auto startupGroups = options->GetCLI11App()->get_subcommands(
+    [](CLI::App* group) { return group->get_group() == "Startup" && !group->get_disabled(); });
+  for (auto& group : startupGroups)
+  {
+    group->disabled(true);
+  }
   bool status = vtkInitializationHelper::ParseOptions(argc, argv, options, coreConfig, false);
+  for (auto& group : startupGroups)
+  {
+    group->disabled(false);
+  }
+
   options->SetAllowExtras(previousAllowExtras);
   options->SetStopOnUnrecognizedArgument(previousStop);
   return status;
