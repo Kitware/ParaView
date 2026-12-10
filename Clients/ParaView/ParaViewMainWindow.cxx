@@ -209,6 +209,8 @@ ParaViewMainWindow::ParaViewMainWindow()
       delete this->Internals->displayPropertiesDock;
       this->Internals->displayPropertiesPanel = nullptr;
       this->Internals->displayPropertiesDock = nullptr;
+
+      this->Internals->propertiesPanel->setPanelMode(pqPropertiesPanel::ALL_PROPERTIES);
       break;
   }
 
