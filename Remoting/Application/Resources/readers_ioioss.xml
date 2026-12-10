@@ -934,7 +934,7 @@
       <Hints>
         <ReaderFactory extensions="g e h gc ex2 ex2v2 exo gen par exoII exii ex-timeseries cgns"
                        file_description="IOSS Files"
-                       filename_patterns="*.e.*.* *.exo.*.* *.ex2.*.* *.e-s* *.exo-s* *.ex2-s* *.cgns.*.*"/>
+                       filename_patterns="*.e.*.* *.exo.*.* *.ex2.*.* *.e-s* *.g-s* *.exo-s* *.ex2-s* *.e-[A-Z] *.g-[A-Z] *.exo-[A-Z] *.ex2-[A-Z] *.cgns.*.*"/>
       </Hints>
     </SourceProxy>
 

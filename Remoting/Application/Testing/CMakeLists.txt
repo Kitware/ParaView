@@ -20,6 +20,7 @@ if (PARAVIEW_USE_PYTHON)
     Data/can.e.4/can.e.4.2
     Data/can.e.4/can.e.4.3
     Data/disk_out_ref.ex2
+    Data/DynamicTopology/,REGEX:.*
     Data/dualSphereAnimation/,REGEX:.*
     Data/dualSphereAnimation4.pvd
     Data/elements.vtu
