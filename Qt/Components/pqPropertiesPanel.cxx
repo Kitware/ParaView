@@ -472,11 +472,6 @@ bool pqPropertiesPanel::canReset()
 //-----------------------------------------------------------------------------
 void pqPropertiesPanel::setPanelMode(int val)
 {
-  if (this->PanelMode == val)
-  {
-    return;
-  }
-
   this->PanelMode = val;
 
   // show buttons only when showing source properties.

@@ -1,0 +1,8 @@
+<?xml version="1.0" ?>
+<pqevents>
+  <!-- Check when we click the view panel, it correctly hides widgets-->
+  <pqcheck object="pqClientMainWindow/propertiesDock/propertiesPanel/scrollArea/qt_scrollarea_viewport/scrollAreaWidgetContents/ViewFrame/ProxyPanel/AxesGrid/1QCheckBox0" property="visible" arguments="true" />
+  <pqevent object="pqClientMainWindow/propertiesDock/propertiesPanel/scrollArea/qt_scrollarea_viewport/scrollAreaWidgetContents/ViewButtons/ViewButton/label" command="mousePress" arguments="1,1,0,51,10" />
+  <pqevent object="pqClientMainWindow/propertiesDock/propertiesPanel/scrollArea/qt_scrollarea_viewport/scrollAreaWidgetContents/ViewButtons/ViewButton/label" command="mouseRelease" arguments="1,0,0,51,10" />
+  <pqcheck object="pqClientMainWindow/propertiesDock/propertiesPanel/scrollArea/qt_scrollarea_viewport/scrollAreaWidgetContents/ViewFrame/ProxyPanel/AxesGrid/0QCheckBox0" property="visible" arguments="false" />
+</pqevents>
