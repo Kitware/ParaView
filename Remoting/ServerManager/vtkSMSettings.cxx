@@ -557,7 +557,7 @@ public:
 
   //----------------------------------------------------------------------------
   bool SetPropertySetting(
-    const char* settingName, vtkSMIntVectorProperty* property, vtkJson::Value& root)
+    const char* settingName, vtkSMIntVectorProperty* property, Json::Value& root)
   {
     Json::Path valuePath(settingName);
     Json::Value& jsonValue = valuePath.make(root);
@@ -579,7 +579,7 @@ public:
           const char* enumValue = domain->GetEntryTextForValue(property->GetElement(0));
           std::string comment = "// ";
           comment.append(enumValue);
-          jsonValue.setComment(comment, vtkJson::CommentPlacement::commentAfterOnSameLine);
+          jsonValue.setComment(comment, Json::CommentPlacement::commentAfterOnSameLine);
         }
         this->Modified();
       }
@@ -609,7 +609,7 @@ public:
 
   //----------------------------------------------------------------------------
   bool SetPropertySetting(
-    const char* settingName, vtkSMDoubleVectorProperty* property, vtkJson::Value& root)
+    const char* settingName, vtkSMDoubleVectorProperty* property, Json::Value& root)
   {
     Json::Path valuePath(settingName);
     Json::Value& jsonValue = valuePath.make(root);
@@ -653,7 +653,7 @@ public:
 
   //----------------------------------------------------------------------------
   bool SetPropertySetting(
-    const char* settingName, vtkSMStringVectorProperty* property, vtkJson::Value& root)
+    const char* settingName, vtkSMStringVectorProperty* property, Json::Value& root)
   {
     Json::Path valuePath(settingName);
     Json::Value& jsonValue = valuePath.make(root);
@@ -696,8 +696,7 @@ public:
   }
 
   //----------------------------------------------------------------------------
-  bool SetPropertySetting(
-    const char* settingName, vtkSMProxyProperty* property, vtkJson::Value& root)
+  bool SetPropertySetting(const char* settingName, vtkSMProxyProperty* property, Json::Value& root)
   {
     auto proxyListDomain = property->FindDomain<vtkSMProxyListDomain>();
     vtkSMProxy* proxy = property->GetProxy(0);
@@ -737,7 +736,7 @@ public:
   //----------------------------------------------------------------------------
   // Description:
   // Set a property setting in the highest-priority collection.
-  bool SetPropertySetting(const char* settingName, vtkSMProperty* property, vtkJson::Value& root)
+  bool SetPropertySetting(const char* settingName, vtkSMProperty* property, Json::Value& root)
   {
     this->CreateCollectionIfNeeded();
     this->SortCollectionsIfNeeded();
@@ -1119,8 +1118,8 @@ bool vtkSMSettings::AddPresetsFromFile(const std::string& fileName)
     return false;
   }
 
-  vtkJson::Reader reader;
-  vtkJson::Value root;
+  Json::Reader reader;
+  Json::Value root;
   if (!reader.parse(file, root))
   {
     vtkVLogF(PARAVIEW_LOG_APPLICATION_VERBOSITY(),
@@ -1317,7 +1316,7 @@ bool vtkSMSettings::SavePresetsToFile(const std::string& filePath)
     return false;
   }
 
-  vtkJson::Value presets(vtkJson::objectValue);
+  Json::Value presets(Json::objectValue);
   for (const auto& [name, preset] : this->Internal->Presets)
   {
     presets[name] = preset.Value;
@@ -1362,7 +1361,7 @@ std::vector<std::string> vtkSMSettings::GetPresets()
 bool vtkSMSettings::GetPresetHasProperty(const std::string& presetName, vtkSMProperty* prop)
 {
   auto path = vtkSMSettings::GetPropertyPath(prop);
-  return vtkJson::Path(path).resolve(this->Internal->Presets[presetName].Value).isNull();
+  return Json::Path(path).resolve(this->Internal->Presets[presetName].Value).isNull();
 }
 
 //----------------------------------------------------------------------------
