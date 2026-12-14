@@ -20,9 +20,15 @@ endif ()
 
 # Determine the ABI to fetch for Qt.
 if ("$ENV{CMAKE_CONFIGURATION}" MATCHES "vs2022")
-  set(qt_platform "windows_x86")
-  set(msvc_year "2022")
-  set(qt_abi "win64_msvc${msvc_year}_64")
+  if ("$ENV{CMAKE_CONFIGURATION}" MATCHES "arm64")
+    set(qt_platform "windows_arm64")
+    set(msvc_year "2022")
+    set(qt_abi "win64_msvc${msvc_year}_arm64")
+  else ()
+    set(qt_platform "windows_x86")
+    set(msvc_year "2022")
+    set(qt_abi "win64_msvc${msvc_year}_64")
+  endif ()
 elseif ("$ENV{CMAKE_CONFIGURATION}" MATCHES "macos")
   set(qt_platform "mac_x64")
   set(qt_abi "clang_64")
@@ -48,17 +54,38 @@ set(qt_addon_directory_for_qtwebview ".addons.qtwebview")
 
 # Files needed to download.
 set(qt_files)
-if (qt_platform STREQUAL "windows_x86")
-  set(qt_build_stamp "202609280346")
-  set(qt_file_name_prefix "${qt_version}-0-${qt_build_stamp}")
-  set(qt_url_path "${qt_platform}/desktop/qt6_${qt_version_nodot}/qt6_${qt_version_nodot}_msvc2022_64")
-  list(APPEND qt_files
-    "qt.qt6.${qt_version_nodot}.${qt_abi}/${qt_file_name_prefix}d3dcompiler_47-x64.7z"
-    "qt.qt6.${qt_version_nodot}.${qt_abi}/${qt_file_name_prefix}opengl32sw-64-mesa_11_2_2-signed_sha256.7z")
+if (qt_platform MATCHES "windows")
+  set(qt_components 
+    qtbase 
+    qtdeclarative 
+    qtsvg 
+    qttools 
+    qtmultimedia 
+    qt5compat 
+    qtwebchannel 
+    qtwebsockets 
+    qttranslations)
 
-  foreach (qt_component IN ITEMS qtbase qtdeclarative qtsvg qttools qtmultimedia qt5compat qtwebchannel qtwebsockets qtwebview qttranslations)
+  set(qt_file_suffix)
+  set(qt_build_stamp "202609280346")
+
+  if (qt_platform MATCHES "x86")
+    set(qt_file_name_prefix "${qt_version}-0-${qt_build_stamp}")
+    set(qt_url_path "${qt_platform}/desktop/qt6_${qt_version_nodot}/qt6_${qt_version_nodot}_msvc2022_64")
     list(APPEND qt_files
-      "qt.qt6.${qt_version_nodot}${qt_addon_directory_for_${qt_component}}.${qt_abi}/${qt_file_name_prefix}${qt_component}-Windows-Windows_11_24H2-MSVC2022-Windows-Windows_11_24H2-X86_64.7z")
+      "qt.qt6.${qt_version_nodot}.${qt_abi}/${qt_file_name_prefix}d3dcompiler_47-x64.7z"
+      "qt.qt6.${qt_version_nodot}.${qt_abi}/${qt_file_name_prefix}opengl32sw-64-mesa_11_2_2-signed_sha256.7z")
+    list(APPEND qt_components qtwebview)
+    set(qt_file_suffix "Windows-Windows_11_24H2-MSVC2022-Windows-Windows_11_24H2-X86_64")
+  else ()
+    set(qt_file_name_prefix "${qt_version}-0-${qt_build_stamp}")
+    set(qt_url_path "${qt_platform}/desktop/qt6_${qt_version_nodot}/qt6_${qt_version_nodot}")
+    set(qt_file_suffix "Windows-Windows_11_23H2-MSVC2022-Windows-Windows_11_23H2-AARCH64")
+  endif ()
+
+  foreach (qt_component IN LISTS qt_components) 
+    list(APPEND qt_files
+      "qt.qt6.${qt_version_nodot}${qt_addon_directory_for_${qt_component}}.${qt_abi}/${qt_file_name_prefix}${qt_component}-${qt_file_suffix}.7z")
   endforeach ()
 
   set(qt_subdir "${qt_version}/clang_64")
