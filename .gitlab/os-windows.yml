@@ -136,9 +136,9 @@ spec:
     - Set-Item -Force -Path "env:PATH" -Value "$pwdpath\.gitlab\qt6\bin;$env:PATH"
     - cmake -P .gitlab/ci/download_index.cmake
     - Set-Item -Force -Path "env:PATH" -Value "$pwdpath\.gitlab\nvidia-index\lib;$env:PATH"
-    - cmake -P .gitlab/ci/download_python.cmake
-    - Set-Item -Force -Path "env:PATH" -Value "$pwdpath\.gitlab\python;$env:PATH"
-    - Set-Item -Force -Path "env:PYTHONHOME" -Value "$pwdpath\.gitlab\python"
+    - . .gitlab/ci/python_windows.ps1
+    - Set-Item -Force -Path "env:PATH" -Value "$env:PYTHON_PREFIX;$env:PATH"
+    - Set-Item -Force -Path "env:PYTHONHOME" -Value "$env:PYTHON_PREFIX"
 
 .cmake_build_windows:
     stage: build
