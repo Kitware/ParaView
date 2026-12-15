@@ -73,16 +73,12 @@ spec:
 
     script:
         - *before_script_macos
-        - env "CMAKE_CONFIGURATION=macos314_$(uname -m)" cmake -P .gitlab/ci/download_wheel_python.cmake
-        - export PYTHON_PREFIX=$GIT_CLONE_PATH/.gitlab/python/Python.framework/Versions/Current
-        - export PATH=$GIT_CLONE_PATH/.gitlab/python/Python.framework/Versions/Current/bin:$PATH
-        - python3 --version
-
+        - export PYTHON_VERSION_SUFFIX=3.14
+        - . .gitlab/ci/python_macos.sh
         - .gitlab/ci/sccache.sh
         # Build and activate the venv
-        - python3 -m venv build/ci-venv
+        - "$PYTHON_PREFIX/bin/python3 -m venv build/ci-venv"
         - . ./build/ci-venv/bin/activate
-        - python3 -m pip install --upgrade pip
         - pip install -qq -r .gitlab/ci/requirements.txt
         # Allow the server to already be running.
         - "sccache --start-server || :"
@@ -104,9 +100,8 @@ spec:
 
     script:
         - *before_script_macos
-        - env "CMAKE_CONFIGURATION=macos314_$(uname -m)" cmake -P .gitlab/ci/download_wheel_python.cmake
-        - export PYTHON_PREFIX=$GIT_CLONE_PATH/.gitlab/python/Python.framework/Versions/Current
-        - PYTHON_VERSION_SUFFIX=`"$PYTHON_PREFIX/bin/python3" -c 'import sys;print(f"{sys.version_info[0]}.{sys.version_info[1]}")'`
+        - export PYTHON_VERSION_SUFFIX=3.14
+        - . .gitlab/ci/python_macos.sh
         # This is set up manually because venv activate does not set
         # PYTHONPATH which is needed for ParaView and pvpython to find the venv packages
         - export PATH=$PWD/build/ci-venv/bin:$PATH
