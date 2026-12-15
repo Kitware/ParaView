@@ -5,17 +5,20 @@ module.exports = {
   entry,
   output: {
     path: path.resolve(__dirname, "Dist"),
-    filename: "paraview-version.js"
+    filename: "paraview-version.js",
+    // Emit bare asset file names (e.g. "<hash>.png"); selector.js prefixes
+    // them with "/paraview-docs/". Webpack 5 would otherwise default to "auto".
+    publicPath: ""
   },
   module: {
     rules: [
       {
         test: entry,
-        loader: "expose-loader?PV"
+        use: [{ loader: "expose-loader", options: { exposes: "PV" } }]
       },
       {
         test: /\.js$/,
-        use: [{ loader: "babel-loader", options: { presets: ["es2015"] } }]
+        use: [{ loader: "babel-loader", options: { presets: ["@babel/preset-env"] } }]
       },
       {
         test: /\.css$/,
