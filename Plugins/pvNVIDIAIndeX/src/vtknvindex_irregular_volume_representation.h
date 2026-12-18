@@ -33,7 +33,7 @@
 #include <mi/math/bbox.h>
 
 #include "vtkIndeXRepresentationsModule.h"
-#include "vtkVolumeRepresentation.h"
+#include "vtkPVVolumeRepresentation.h"
 
 #include "vtknvindex_rtc_kernel_params.h"
 
@@ -58,11 +58,11 @@ class vtknvindex_irregular_volume_mapper;
 // of irregular volume data (unstructured volume grids) in NVIDIA IndeX.
 
 class VTKINDEXREPRESENTATIONS_EXPORT vtknvindex_irregular_volume_representation
-  : public vtkVolumeRepresentation
+  : public vtkPVVolumeRepresentation
 {
 public:
   static vtknvindex_irregular_volume_representation* New();
-  vtkTypeMacro(vtknvindex_irregular_volume_representation, vtkVolumeRepresentation);
+  vtkTypeMacro(vtknvindex_irregular_volume_representation, vtkPVVolumeRepresentation);
   void PrintSelf(ostream& os, vtkIndent indent) override;
 
   // Register a volume mapper with the representation.

@@ -97,6 +97,7 @@ set(classes
   vtkPVTransferFunction2D
   vtkPVTransferFunction2DBox
   vtkPVView
+  vtkPVVolumeRepresentation
   vtkPVXYChartView
   vtkPointGaussianRepresentation
   vtkPolarAxesRepresentation
@@ -175,7 +176,6 @@ set(classes
   vtkTransferFunctionChartHistogram2D
   vtkUnstructuredGridVolumeRepresentation
   vtkViewLayout
-  vtkVolumeRepresentation
   vtkXYChartRepresentation)
 
 set(private_headers
@@ -184,6 +184,15 @@ set(private_headers
   vtkXYChartRepresentationInternals.h)
 set(headers
   vtkStreamingPriorityQueue.h)
+
+# vtkVolumeRepresentation was renamed vtkPVVolumeRepresentation, because
+# VTK::ViewsScivis has a class of that name. The header that keeps the old
+# name only exists when VTK::ViewsScivis does not, so that the two
+# vtkVolumeRepresentation.h never share an include directory.
+if (NOT TARGET VTK::ViewsScivis)
+  list(APPEND headers
+    vtkVolumeRepresentation.h)
+endif ()
 set(sources)
 
 if (TARGET ParaView::icet)

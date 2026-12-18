@@ -23,10 +23,10 @@
 #ifndef vtkImageVolumeRepresentation_h
 #define vtkImageVolumeRepresentation_h
 
-#include "vtkNew.h"                 // needed for vtkNew.
+#include "vtkNew.h" // needed for vtkNew.
+#include "vtkPVVolumeRepresentation.h"
 #include "vtkRemotingViewsModule.h" // needed for exports
 #include "vtkSmartPointer.h"        // needed for vtkSmartPointer
-#include "vtkVolumeRepresentation.h"
 
 #include <string> // for ivar
 
@@ -44,11 +44,11 @@ class vtkPolyDataMapper;
 class vtkVolumeMapper;
 class vtkVolumeProperty;
 
-class VTKREMOTINGVIEWS_EXPORT vtkImageVolumeRepresentation : public vtkVolumeRepresentation
+class VTKREMOTINGVIEWS_EXPORT vtkImageVolumeRepresentation : public vtkPVVolumeRepresentation
 {
 public:
   static vtkImageVolumeRepresentation* New();
-  vtkTypeMacro(vtkImageVolumeRepresentation, vtkVolumeRepresentation);
+  vtkTypeMacro(vtkImageVolumeRepresentation, vtkPVVolumeRepresentation);
   void PrintSelf(ostream& os, vtkIndent indent) override;
 
   /**
