@@ -29,7 +29,7 @@ spec:
 
 .fedora44:
     extends: .linux
-    image: "kitware/paraview:ci-fedora44-20260917"
+    image: "kitware/paraview:ci-fedora44-20261217"
     variables:
         LC_ALL: "en_US.utf8"
 
