@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: Copyright (c) Kitware Inc.
 // SPDX-License-Identifier: BSD-3-Clause
-#include "vtkVolumeRepresentation.h"
+#include "vtkPVVolumeRepresentation.h"
 
 #include "vtkColorTransferFunction.h"
 #include "vtkDataSetAttributes.h"
@@ -12,7 +12,7 @@
 #include "vtkVolumeProperty.h"
 
 //----------------------------------------------------------------------------
-vtkVolumeRepresentation::vtkVolumeRepresentation()
+vtkPVVolumeRepresentation::vtkPVVolumeRepresentation()
   : Actor(vtkSmartPointer<vtkPVLODVolume>::New())
 {
   this->Actor->SetProperty(this->Property);
@@ -21,42 +21,42 @@ vtkVolumeRepresentation::vtkVolumeRepresentation()
 }
 
 //----------------------------------------------------------------------------
-vtkVolumeRepresentation::~vtkVolumeRepresentation() = default;
+vtkPVVolumeRepresentation::~vtkPVVolumeRepresentation() = default;
 
 //***************************************************************************
 // Forwarded to Actor.
 
 //----------------------------------------------------------------------------
-void vtkVolumeRepresentation::SetVisibility(bool val)
+void vtkPVVolumeRepresentation::SetVisibility(bool val)
 {
   this->Superclass::SetVisibility(val);
   this->Actor->SetVisibility(val ? 1 : 0);
 }
 
 //----------------------------------------------------------------------------
-void vtkVolumeRepresentation::SetOrientation(double x, double y, double z)
+void vtkPVVolumeRepresentation::SetOrientation(double x, double y, double z)
 {
   this->Actor->SetOrientation(x, y, z);
 }
 
 //----------------------------------------------------------------------------
-void vtkVolumeRepresentation::SetOrigin(double x, double y, double z)
+void vtkPVVolumeRepresentation::SetOrigin(double x, double y, double z)
 {
   this->Actor->SetOrigin(x, y, z);
 }
 
 //----------------------------------------------------------------------------
-void vtkVolumeRepresentation::SetPickable(int val)
+void vtkPVVolumeRepresentation::SetPickable(int val)
 {
   this->Actor->SetPickable(val);
 }
 //----------------------------------------------------------------------------
-void vtkVolumeRepresentation::SetPosition(double x, double y, double z)
+void vtkPVVolumeRepresentation::SetPosition(double x, double y, double z)
 {
   this->Actor->SetPosition(x, y, z);
 }
 //----------------------------------------------------------------------------
-void vtkVolumeRepresentation::SetScale(double x, double y, double z)
+void vtkPVVolumeRepresentation::SetScale(double x, double y, double z)
 {
   this->Actor->SetScale(x, y, z);
 }
@@ -64,31 +64,31 @@ void vtkVolumeRepresentation::SetScale(double x, double y, double z)
 //***************************************************************************
 // Forwarded to vtkVolumeProperty.
 //----------------------------------------------------------------------------
-void vtkVolumeRepresentation::SetInterpolationType(int val)
+void vtkPVVolumeRepresentation::SetInterpolationType(int val)
 {
   this->Property->SetInterpolationType(val);
 }
 
 //----------------------------------------------------------------------------
-void vtkVolumeRepresentation::SetColor(vtkColorTransferFunction* lut)
+void vtkPVVolumeRepresentation::SetColor(vtkColorTransferFunction* lut)
 {
   this->Property->SetColor(lut);
 }
 
 //----------------------------------------------------------------------------
-void vtkVolumeRepresentation::SetScalarOpacity(vtkPiecewiseFunction* pwf)
+void vtkPVVolumeRepresentation::SetScalarOpacity(vtkPiecewiseFunction* pwf)
 {
   this->Property->SetScalarOpacity(pwf);
 }
 
 //----------------------------------------------------------------------------
-void vtkVolumeRepresentation::SetScalarOpacityUnitDistance(double val)
+void vtkPVVolumeRepresentation::SetScalarOpacityUnitDistance(double val)
 {
   this->Property->SetScalarOpacityUnitDistance(val);
 }
 
 //----------------------------------------------------------------------------
-void vtkVolumeRepresentation::SetMapScalars(bool val)
+void vtkPVVolumeRepresentation::SetMapScalars(bool val)
 {
   this->MapScalars = val;
   // the value is passed on to the vtkVolumeProperty in UpdateMapperParameters
@@ -97,7 +97,7 @@ void vtkVolumeRepresentation::SetMapScalars(bool val)
 }
 
 //----------------------------------------------------------------------------
-void vtkVolumeRepresentation::SetMultiComponentsMapping(bool val)
+void vtkPVVolumeRepresentation::SetMultiComponentsMapping(bool val)
 {
   this->MultiComponentsMapping = val;
   // the value is passed on to the vtkVolumeProperty in UpdateMapperParameters
@@ -106,7 +106,7 @@ void vtkVolumeRepresentation::SetMultiComponentsMapping(bool val)
 }
 
 //----------------------------------------------------------------------------
-void vtkVolumeRepresentation::SetUseSeparateOpacityArray(bool value)
+void vtkPVVolumeRepresentation::SetUseSeparateOpacityArray(bool value)
 {
   if (this->UseSeparateOpacityArray != value)
   {
@@ -116,7 +116,7 @@ void vtkVolumeRepresentation::SetUseSeparateOpacityArray(bool value)
 }
 
 //----------------------------------------------------------------------------
-void vtkVolumeRepresentation::SelectOpacityArray(
+void vtkPVVolumeRepresentation::SelectOpacityArray(
   int, int, int, int fieldAssociation, const char* name)
 {
   std::string newName;
@@ -139,7 +139,7 @@ void vtkVolumeRepresentation::SelectOpacityArray(
 }
 
 //----------------------------------------------------------------------------
-void vtkVolumeRepresentation::SelectOpacityArrayComponent(int component)
+void vtkPVVolumeRepresentation::SelectOpacityArrayComponent(int component)
 {
   if (this->OpacityArrayComponent != component)
   {
@@ -188,7 +188,7 @@ void CopyComponent(vtkDataArray* dst, int dstComponent, vtkDataArray* src, int s
 } // end namespace
 
 //----------------------------------------------------------------------------
-bool vtkVolumeRepresentation::AppendOpacityComponent(vtkDataSet* dataset)
+bool vtkPVVolumeRepresentation::AppendOpacityComponent(vtkDataSet* dataset)
 {
   // Get opacity array
   if (!dataset)
@@ -257,7 +257,7 @@ bool vtkVolumeRepresentation::AppendOpacityComponent(vtkDataSet* dataset)
 }
 
 //----------------------------------------------------------------------------
-void vtkVolumeRepresentation::PrintSelf(ostream& os, vtkIndent indent)
+void vtkPVVolumeRepresentation::PrintSelf(ostream& os, vtkIndent indent)
 {
   this->Superclass::PrintSelf(os, indent);
 

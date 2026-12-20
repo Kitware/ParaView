@@ -13,8 +13,8 @@
 #ifndef vtkUnstructuredGridVolumeRepresentation_h
 #define vtkUnstructuredGridVolumeRepresentation_h
 
+#include "vtkPVVolumeRepresentation.h"
 #include "vtkRemotingViewsModule.h" //needed for exports
-#include "vtkVolumeRepresentation.h"
 
 class vtkAbstractVolumeMapper;
 class vtkColorTransferFunction;
@@ -30,11 +30,11 @@ class vtkVolumeProperty;
 class vtkVolumeRepresentationPreprocessor;
 
 class VTKREMOTINGVIEWS_EXPORT vtkUnstructuredGridVolumeRepresentation
-  : public vtkVolumeRepresentation
+  : public vtkPVVolumeRepresentation
 {
 public:
   static vtkUnstructuredGridVolumeRepresentation* New();
-  vtkTypeMacro(vtkUnstructuredGridVolumeRepresentation, vtkVolumeRepresentation);
+  vtkTypeMacro(vtkUnstructuredGridVolumeRepresentation, vtkPVVolumeRepresentation);
   void PrintSelf(ostream& os, vtkIndent indent) override;
 
   /**
