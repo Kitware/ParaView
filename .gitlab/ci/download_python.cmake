@@ -4,8 +4,14 @@ set(python_url_root "https://www.paraview.org/files/dependencies/python-for-whee
 
 set(python_version "3.14.0")
 if ("$ENV{CMAKE_CONFIGURATION}" MATCHES "windows")
-  set(python_subdir "python-${python_version}-windows-x86_64")
-  set(sha256sum "1cf39a0c36aa6047f0982deaf400dbb327e676be60aedeef274088520a5a2887")
+  if ("$ENV{CMAKE_CONFIGURATION}" MATCHES "arm64")
+    set(python_url_root "https://www.paraview.org/files/dependencies")
+    set(python_subdir "python-${python_version}-windows-arm64")
+    set(sha256sum "c972fcaa0e7c287d7dc6d7bfaaa283fdb1b4dd32eb31ff86fc826dca9ba266d4")
+  else ()
+    set(python_subdir "python-${python_version}-windows-x86_64")
+    set(sha256sum "1cf39a0c36aa6047f0982deaf400dbb327e676be60aedeef274088520a5a2887")
+  endif ()
 else ()
   message(FATAL_ERROR
     "Unknown platform for Python")
